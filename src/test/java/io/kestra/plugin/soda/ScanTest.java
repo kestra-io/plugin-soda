@@ -3,7 +3,6 @@ package io.kestra.plugin.soda;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
 
@@ -25,10 +24,12 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
 @KestraTest
-@EnabledIf("io.kestra.plugin.soda.UtilsTest#hasServiceAccount")
+@EnabledIf("io.kestra.plugin.soda.UtilsTest#hasApplicationDefaultCredentials")
 class ScanTest {
     private static final TypeReference<Map<String, Object>> TYPE_REFERENCE = new TypeReference<>() {
     };
+
+    private static final String CREDENTIALS_FILE = "application_default_credentials.json";
 
     @Inject
     private RunContextFactory runContextFactory;
@@ -40,6 +41,8 @@ class ScanTest {
             .id("unit-test")
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
+            .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
+            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
@@ -48,8 +51,7 @@ class ScanTest {
                             "  connection:\n" +
                             "    project_id: \"kestra-unit-test\"\n" +
                             "    dataset: kestra_unit_test\n" +
-                            "    account_info_json: |\n" +
-                            "      " + StringUtils.replace(UtilsTest.serviceAccount(), "\n", "\n      "),
+                            "    use_context_auth: true\n",
                         TYPE_REFERENCE
                     )
                 )
@@ -83,6 +85,8 @@ class ScanTest {
             .id("unit-test")
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
+            .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
+            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
@@ -91,8 +95,7 @@ class ScanTest {
                             "  connection:\n" +
                             "    project_id: \"kestra-unit-test\"\n" +
                             "    dataset: kestra_unit_test\n" +
-                            "    account_info_json: |\n" +
-                            "      " + StringUtils.replace(UtilsTest.serviceAccount(), "\n", "\n      "),
+                            "    use_context_auth: true\n",
                         TYPE_REFERENCE
                     )
                 )
@@ -124,6 +127,8 @@ class ScanTest {
             .id("unit-test")
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
+            .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
+            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
@@ -132,8 +137,7 @@ class ScanTest {
                             "  connection:\n" +
                             "    project_id: \"kestra-unit-test\"\n" +
                             "    dataset: kestra_unit_test\n" +
-                            "    account_info_json: |\n" +
-                            "      " + StringUtils.replace(UtilsTest.serviceAccount(), "\n", "\n      "),
+                            "    use_context_auth: true\n",
                         TYPE_REFERENCE
                     )
                 )
