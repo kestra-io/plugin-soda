@@ -1,5 +1,6 @@
 package io.kestra.plugin.soda;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -42,7 +43,7 @@ class ScanTest {
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
             .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
-            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
+            .env(Property.ofValue(new HashMap<>(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE))))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
@@ -86,7 +87,7 @@ class ScanTest {
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
             .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
-            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
+            .env(Property.ofValue(new HashMap<>(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE))))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
@@ -128,7 +129,7 @@ class ScanTest {
             .type(Scan.class.getName())
             .taskRunner(Docker.builder().type(Docker.class.getName()).build())
             .inputFiles(Map.of(CREDENTIALS_FILE, UtilsTest.applicationDefaultCredentials()))
-            .env(Property.ofValue(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE)))
+            .env(Property.ofValue(new HashMap<>(Map.of("GOOGLE_APPLICATION_CREDENTIALS", CREDENTIALS_FILE))))
             .configuration(
                 Property.ofValue(
                     JacksonMapper.ofYaml().readValue(
