@@ -1,16 +1,10 @@
 set -euo pipefail
 
-# Dependabot PR runs read the Dependabot secret store, which does not carry
-# GOOGLE_SERVICE_ACCOUNT, so there are no BigQuery credentials and nothing to set up.
-if [ -z "${GOOGLE_SERVICE_ACCOUNT:-}" ]; then
-  echo "GOOGLE_SERVICE_ACCOUNT not available, skipping"
+# Fork and Dependabot PR runs get no federated login, so there are no BigQuery credentials and nothing to set up.
+if [ -z "${GOOGLE_APPLICATION_CREDENTIALS:-}" ]; then
+  echo "GOOGLE_APPLICATION_CREDENTIALS not available, skipping"
   exit 0
 fi
-
-echo $GOOGLE_SERVICE_ACCOUNT | base64 -d > src/test/resources/.gcp-service-account.json
-
-# Authenticate gcloud with the decoded service account
-gcloud auth activate-service-account --key-file=src/test/resources/.gcp-service-account.json
 
 PROJECT_ID="kestra-unit-test"
 DATASET="kestra_unit_test" # already created via terraform

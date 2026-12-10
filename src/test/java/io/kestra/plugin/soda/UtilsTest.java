@@ -1,16 +1,13 @@
 package io.kestra.plugin.soda;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStreamReader;
-import java.util.Objects;
-
-import com.google.common.io.CharStreams;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class UtilsTest {
-    // Used with @EnabledIf: the file is absent on fork/Dependabot CI runs where secrets are unavailable.
-    public static boolean hasServiceAccount() {
-        return UtilsTest.class.getClassLoader().getResource(".gcp-service-account.json") != null;
+    // Used with @EnabledIf: no credentials are available on fork/Dependabot CI runs.
+    public static boolean hasApplicationDefaultCredentials() {
+        String path = System.getenv("GOOGLE_APPLICATION_CREDENTIALS");
+        return path != null && !path.isBlank() && Files.isRegularFile(Path.of(path));
     }
 
     // Mirrors the SUFFIX computed in .github/setup-unit.sh: CI runs get their own BigQuery tables so
@@ -24,15 +21,7 @@ public class UtilsTest {
         return name + "_" + runId + "_" + (attempt == null || attempt.isEmpty() ? "1" : attempt);
     }
 
-    public static String serviceAccount() throws Exception {
-        File file = new File(
-            Objects.requireNonNull(
-                UtilsTest.class.getClassLoader()
-                    .getResource(".gcp-service-account.json")
-            )
-                .toURI()
-        );
-
-        return CharStreams.toString(new InputStreamReader(new FileInputStream(file)));
+    public static String applicationDefaultCredentials() throws Exception {
+        return Files.readString(Path.of(System.getenv("GOOGLE_APPLICATION_CREDENTIALS")));
     }
 }
